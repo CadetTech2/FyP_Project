@@ -87,10 +87,10 @@ export const ReceiveStockPage: React.FC = () => {
     setReceivedQty(transfer.dispatchedQuantity);
   };
 
-  const handleConfirmReceive = () => {
+  const handleConfirmReceive = async () => {
     if (!selectedTransfer || !currentUser) return;
 
-    const result = receiveStock(selectedTransfer.transferId, currentUser, receivedQty);
+    const result = await receiveStock(selectedTransfer.transferId, currentUser, receivedQty);
 
     if (result.success) {
       showNotification('success', result.message || 'Shipment accepted and verified successfully!');
@@ -100,11 +100,11 @@ export const ReceiveStockPage: React.FC = () => {
     }
   };
 
-  const handleRejectSubmit = (e: React.FormEvent) => {
+  const handleRejectSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTransfer || !currentUser) return;
 
-    const result = rejectStock(
+    const result = await rejectStock(
       selectedTransfer.transferId,
       currentUser,
       rejectReason || 'Packaging seal broken or quantity mismatch at delivery.'

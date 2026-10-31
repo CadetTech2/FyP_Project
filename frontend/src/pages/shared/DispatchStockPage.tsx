@@ -58,7 +58,7 @@ export const DispatchStockPage: React.FC = () => {
     return isTransferAllowed(currentUser.participantType, u.participantType);
   });
 
-  const handleDispatchSubmit = (e: React.FormEvent) => {
+  const handleDispatchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
 
@@ -83,7 +83,7 @@ export const DispatchStockPage: React.FC = () => {
       return;
     }
 
-    const result = dispatchStock({
+    const result = await dispatchStock({
       batchId: selectedBatchId,
       sender: currentUser,
       receiver,
