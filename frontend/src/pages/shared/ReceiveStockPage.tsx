@@ -121,21 +121,21 @@ export const ReceiveStockPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto min-w-0">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
             Receive Stock via QR Code
           </h1>
-          <p className="text-xs text-slate-500 mt-1">
+          <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Physical receipt verification: Scan product batch QR to inspect cargo waybill, verify quantities, and intake into inventory
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
             to="/inventory"
-            className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
+            className="w-full sm:w-auto min-h-[44px] justify-center px-3.5 py-2 active:bg-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
           >
             <Boxes className="w-3.5 h-3.5" />
             <span>View Current Inventory</span>
@@ -144,13 +144,13 @@ export const ReceiveStockPage: React.FC = () => {
       </div>
 
       {/* Prominent Action Banner as specified in prompt: "SCAN QR TO RECEIVE STOCK" */}
-      <div className="bg-gradient-to-r from-emerald-700 via-brand-medium to-brand-dark rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-emerald-500/30">
+      <div className="bg-gradient-to-r from-emerald-700 via-brand-medium to-brand-dark rounded-2xl p-4 sm:p-8 text-white shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6 border border-emerald-500/30">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-brand-mint text-xs font-semibold">
             <ShieldCheck className="w-4 h-4 text-emerald-300" />
             <span>Authorized Inbound Cargo Verification</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h2 className="text-xl sm:text-3xl font-black tracking-tight">
             Incoming Shipment Arrival?
           </h2>
           <p className="text-xs sm:text-sm text-slate-200 max-w-lg">
@@ -158,10 +158,10 @@ export const ReceiveStockPage: React.FC = () => {
           </p>
         </div>
 
-        <div>
+        <div className="w-full md:w-auto">
           <button
             onClick={() => setScannerOpen(true)}
-            className="w-full sm:w-auto px-8 py-4 bg-emerald-400 hover:bg-emerald-300 text-brand-dark font-black text-sm uppercase tracking-wider rounded-2xl transition-all shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center gap-3 animate-pulse"
+            className="w-full sm:w-auto min-h-[56px] px-5 sm:px-8 py-4 bg-emerald-400 hover:bg-emerald-300 active:bg-emerald-500 text-brand-dark font-black text-sm uppercase tracking-wider rounded-2xl transition-all shadow-lg hover:shadow-xl lg:hover:scale-105 flex items-center justify-center gap-3"
           >
             <QrCode className="w-6 h-6 text-brand-dark" />
             <span>SCAN QR TO RECEIVE STOCK</span>
@@ -172,7 +172,7 @@ export const ReceiveStockPage: React.FC = () => {
       {/* Notification Toast */}
       {notification && (
         <div
-          className={`p-4 rounded-xl text-xs font-bold flex items-start gap-2.5 animate-in slide-in-from-top-2 ${
+          className={`p-4 rounded-xl text-sm font-bold break-words flex items-start gap-2.5 animate-in slide-in-from-top-2 ${
             notification.type === 'success'
               ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
               : 'bg-rose-50 border border-rose-200 text-rose-800'
@@ -183,41 +183,45 @@ export const ReceiveStockPage: React.FC = () => {
           ) : (
             <AlertTriangle className="w-5 h-5 text-rose-600 flex-shrink-0" />
           )}
-          <span className="mt-0.5">{notification.message}</span>
+          <span role="alert" className="mt-0.5 min-w-0 break-words">{notification.message}</span>
         </div>
       )}
 
       {/* Verification Modal / Review Card for Selected Transfer */}
       {selectedTransfer && (
-        <div className="bg-white rounded-2xl shadow-xl border-2 border-emerald-500 overflow-hidden animate-in zoom-in-95">
-          <div className="bg-brand-dark text-white p-5 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black">
+        <div className="bg-white rounded-2xl shadow-xl border-2 border-emerald-500 overflow-hidden">
+          <div className="bg-brand-dark text-white p-3 sm:p-5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 flex-shrink-0 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="font-extrabold text-base">Shipment Delivery Verification Manifest</h3>
-                <p className="text-xs text-brand-mint font-mono">Transfer ID: {selectedTransfer.transferId}</p>
+              <div className="min-w-0">
+                <h3 className="font-extrabold text-sm sm:text-base">Check Delivery Details</h3>
+                <p className="text-xs text-brand-mint font-mono break-all">Transfer ID: {selectedTransfer.transferId}</p>
               </div>
             </div>
             <button
               onClick={() => setSelectedTransfer(null)}
-              className="text-slate-400 hover:text-white font-bold text-sm"
+              aria-label="Close"
+              className="touch-btn flex-shrink-0 w-11 h-11 rounded-xl text-slate-300 hover:text-white active:bg-white/10 font-bold text-lg"
             >
               ✕
             </button>
           </div>
 
-          <div className="p-6 sm:p-8 space-y-6">
+          <div className="p-4 sm:p-8 space-y-4 sm:space-y-6">
+            <ol className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-emerald-800">
+              <li>1. Batch found ✓</li><li>2. Check sender</li><li>3. Check quantity</li><li>4. Accept or Reject</li>
+            </ol>
             {/* Cargo Details */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-slate-50 p-3 sm:p-4 rounded-xl border border-slate-200 text-xs">
               <div>
                 <span className="text-slate-400 uppercase font-bold text-[10px] block">Product Name</span>
-                <span className="font-bold text-slate-900 text-sm">{selectedTransfer.productName}</span>
+                <span className="font-bold text-slate-900 text-sm break-words">{selectedTransfer.productName}</span>
               </div>
               <div>
                 <span className="text-slate-400 uppercase font-bold text-[10px] block">Batch ID</span>
-                <span className="font-mono font-bold text-brand text-sm">{selectedTransfer.batchId}</span>
+                <span className="font-mono font-bold text-brand text-sm break-all">{selectedTransfer.batchId}</span>
               </div>
               <div>
                 <span className="text-slate-400 uppercase font-bold text-[10px] block">Dispatched Quantity</span>
@@ -226,8 +230,8 @@ export const ReceiveStockPage: React.FC = () => {
                 </span>
               </div>
               <div>
-                <span className="text-slate-400 uppercase font-bold text-[10px] block">Origin Sender</span>
-                <span className="font-bold text-slate-900 text-sm truncate block">
+                <span className="text-slate-400 uppercase font-bold text-[10px] block">Sender (check this is who you expect)</span>
+                <span className="font-bold text-slate-900 text-sm break-words block">
                   {selectedTransfer.senderName}
                 </span>
               </div>
@@ -237,11 +241,11 @@ export const ReceiveStockPage: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-slate-400 font-bold uppercase text-[10px] block">Transit Vehicle</span>
-                <span className="font-bold text-slate-800">{selectedTransfer.shipmentVehicleNo || 'Freight Carrier'}</span>
+                <span className="font-bold text-slate-800 break-words">{selectedTransfer.shipmentVehicleNo || 'Freight Carrier'}</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-slate-400 font-bold uppercase text-[10px] block">Driver / Carrier</span>
-                <span className="font-bold text-slate-800">{selectedTransfer.driverName || 'Authorized Logistics'}</span>
+                <span className="font-bold text-slate-800 break-words">{selectedTransfer.driverName || 'Authorized Logistics'}</span>
               </div>
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
                 <span className="text-slate-400 font-bold uppercase text-[10px] block">Dispatch Date</span>
@@ -256,16 +260,17 @@ export const ReceiveStockPage: React.FC = () => {
               <label className="block text-xs font-bold text-emerald-900 uppercase tracking-wider mb-1">
                 Confirm Physically Received Quantity ({selectedTransfer.unit}) *
               </label>
-              <div className="relative max-w-xs">
+              <div className="relative w-full sm:max-w-xs">
                 <input
                   type="number"
+                  inputMode="numeric"
                   min={1}
                   max={selectedTransfer.dispatchedQuantity}
                   value={receivedQty}
                   onChange={(e) => setReceivedQty(Number(e.target.value))}
-                  className="w-full p-2.5 bg-white border border-emerald-300 rounded-xl text-sm font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500"
+                  className="w-full h-12 px-3 pr-16 bg-white border border-emerald-300 rounded-xl text-base font-bold text-slate-900 focus:ring-2 focus:ring-emerald-500"
                 />
-                <span className="absolute right-3 top-2.5 text-xs font-bold text-slate-400">
+                <span className="absolute right-3 top-3.5 text-xs pointer-events-none font-bold text-slate-400">
                   {selectedTransfer.unit}
                 </span>
               </div>
@@ -281,31 +286,31 @@ export const ReceiveStockPage: React.FC = () => {
             </div>
 
             {/* Actions */}
-            <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
+            <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setRejectModalOpen(true)}
-                className="w-full sm:w-auto px-5 py-2.5 border border-rose-300 text-rose-700 hover:bg-rose-50 font-bold text-xs rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                className="w-full sm:w-auto min-h-[48px] px-5 py-2.5 border border-rose-300 text-rose-700 hover:bg-rose-50 active:bg-rose-100 font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5"
               >
                 <XCircle className="w-4 h-4" />
                 <span>Reject Shipment</span>
               </button>
 
-              <div className="flex gap-2 w-full sm:w-auto">
+              <div className="flex flex-col-reverse sm:flex-row gap-2 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setSelectedTransfer(null)}
-                  className="flex-1 sm:flex-none px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="w-full sm:w-auto min-h-[48px] px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 active:bg-slate-200 rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmReceive}
-                  className="flex-1 sm:flex-none px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto min-h-[52px] px-6 py-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Accept & Intake Into Inventory</span>
+                  <span>Accept Delivery</span>
                 </button>
               </div>
             </div>
@@ -315,7 +320,7 @@ export const ReceiveStockPage: React.FC = () => {
 
       {/* Incoming Shipments Pending Acceptance Section */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between">
           <div>
             <h3 className="font-bold text-sm text-slate-900">
               Incoming Shipments Addressed to You ({pendingIncoming.length})
@@ -327,7 +332,7 @@ export const ReceiveStockPage: React.FC = () => {
         </div>
 
         {pendingIncoming.length === 0 ? (
-          <div className="p-12 text-center text-slate-400">
+          <div className="p-8 sm:p-12 text-center text-slate-400">
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-2 opacity-80" />
             <h4 className="font-bold text-sm text-slate-800">No Pending Inbound Shipments</h4>
             <p className="text-xs text-slate-500 max-w-sm mx-auto mt-1">
@@ -339,18 +344,18 @@ export const ReceiveStockPage: React.FC = () => {
             {pendingIncoming.map((t) => (
               <div
                 key={t.transferId}
-                className="p-5 hover:bg-slate-50/80 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                className="p-4 sm:p-5 hover:bg-slate-50/80 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
               >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono font-bold text-xs text-brand">{t.transferId}</span>
-                    <span className="font-mono text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs text-slate-700 bg-slate-100 px-2 py-0.5 rounded break-all">
                       Batch: {t.batchId}
                     </span>
                     <StatusBadge type="transfer" status={t.status} size="sm" />
                   </div>
-                  <h4 className="font-bold text-sm text-slate-900">{t.productName}</h4>
-                  <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500 pt-1">
+                  <h4 className="font-bold text-sm text-slate-900 break-words">{t.productName}</h4>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 pt-1">
                     <span>
                       Sender: <strong className="text-slate-800">{t.senderName}</strong>
                     </span>
@@ -366,14 +371,14 @@ export const ReceiveStockPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleSelectTransferToReview(t)}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5"
+                    className="flex-1 md:flex-none justify-center min-h-[44px] active:bg-emerald-700 px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Review & Accept</span>
                   </button>
                   <Link
                     to={`/trace/${encodeURIComponent(t.batchId)}`}
-                    className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+                    className="min-h-[44px] inline-flex items-center px-4 py-2 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-700 font-bold text-xs rounded-xl transition-colors"
                   >
                     Trace
                   </Link>
@@ -392,7 +397,25 @@ export const ReceiveStockPage: React.FC = () => {
               Previously Received Inbound Shipments
             </h3>
           </div>
-          <div className="overflow-x-auto">
+          <div className="md:hidden divide-y divide-slate-100">
+            {pastIncoming.map((t) => (
+              <div key={t.transferId} className="p-4 space-y-1 text-xs">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-bold text-sm text-slate-900 break-words min-w-0">{t.productName}</span>
+                  <StatusBadge type="transfer" status={t.status} size="sm" />
+                </div>
+                <p className="font-mono text-slate-600 break-all">{t.batchId}</p>
+                <p className="text-slate-700">Qty: <strong>{t.receivedQuantity?.toLocaleString() || t.dispatchedQuantity.toLocaleString()} {t.unit}</strong></p>
+                <details className="text-slate-500">
+                  <summary className="cursor-pointer min-h-[32px] py-1 font-semibold text-brand">More details</summary>
+                  <p>Transfer: <span className="font-mono">{t.transferId}</span></p>
+                  <p>Sender: {t.senderName}</p>
+                  <p>Received: {t.receivedAt ? new Date(t.receivedAt).toLocaleDateString() : 'N/A'}</p>
+                </details>
+              </div>
+            ))}
+          </div>
+          <div className="table-scroll hidden md:block">
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-100">
                 <tr>
@@ -431,13 +454,13 @@ export const ReceiveStockPage: React.FC = () => {
 
       {/* Reject Modal */}
       {rejectModalOpen && selectedTransfer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+        <div className="modal-backdrop">
+          <div className="modal-panel bg-white shadow-xl max-w-md w-full p-4 sm:p-6 border border-slate-200">
             <h3 className="text-base font-bold text-slate-900 mb-2">
-              Reject Shipment: {selectedTransfer.transferId}
+              Reject this shipment? ({selectedTransfer.transferId})
             </h3>
-            <p className="text-xs text-slate-500 mb-4">
-              Rejected transfers will immediately restore stock back to the sender ({selectedTransfer.senderName}) and will NOT increase your inventory.
+            <p className="text-sm text-slate-600 mb-4">
+              This cannot be undone. Rejected transfers will immediately restore stock back to the sender ({selectedTransfer.senderName}) and will NOT increase your inventory.
             </p>
 
             <form onSubmit={handleRejectSubmit} className="space-y-4">
@@ -451,23 +474,23 @@ export const ReceiveStockPage: React.FC = () => {
                   placeholder="e.g. Broken packaging seals, water damage during transit, or missing bags..."
                   value={rejectReason}
                   onChange={(e) => setRejectReason(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-rose-500"
+                  className="w-full p-3 border border-slate-300 rounded-xl text-base focus:ring-2 focus:ring-rose-500"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setRejectModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="w-full sm:w-auto min-h-[48px] px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 active:bg-slate-200 rounded-xl"
                 >
-                  Cancel
+                  Keep Shipment
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl shadow"
+                  className="w-full sm:w-auto min-h-[48px] px-4 py-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white font-bold text-sm rounded-xl shadow"
                 >
-                  Confirm Rejection
+                  Yes, Reject Shipment
                 </button>
               </div>
             </form>

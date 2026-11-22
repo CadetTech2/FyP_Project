@@ -3,8 +3,55 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
   body {
     @apply bg-slate-50 text-slate-900 font-sans antialiased;
+    overflow-x: hidden;
+  }
+  img, svg, video, canvas {
+    max-width: 100%;
+  }
+  /* 16px inputs on phones: prevents iOS auto-zoom on focus */
+  @media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+  /* Comfortable touch targets on touch devices */
+  @media (pointer: coarse) {
+    button,
+    [role='button'],
+    select,
+    input:not([type='checkbox']):not([type='radio']):not([type='range']) {
+      min-height: 40px;
+    }
+  }
+  /* Keep focused fields clear of the on-screen keyboard */
+  input, select, textarea {
+    scroll-margin-bottom: 40vh;
+  }
+}
+
+@layer components {
+  /* Scrollable table wrapper: horizontal scroll stays inside the card */
+  .table-scroll {
+    @apply w-full overflow-x-auto overscroll-x-contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* Modal helpers: bottom-sheet on phones, centered dialog on >=sm */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm p-0 sm:p-4;
+  }
+  .modal-panel {
+    @apply w-full sm:max-w-lg bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[92dvh] overflow-y-auto overscroll-contain;
+  }
+  .touch-btn {
+    @apply min-h-[44px] px-4 inline-flex items-center justify-center gap-2 rounded-xl font-semibold active:scale-[0.98] transition disabled:opacity-60 disabled:cursor-not-allowed;
   }
 }
 

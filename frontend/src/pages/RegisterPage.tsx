@@ -69,14 +69,14 @@ export const RegisterPage: React.FC = () => {
   const activeTypes = intermediaryTypes.filter(t => t.isActive);
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-6 sm:py-12 px-0 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-2xl text-center">
         <Link to="/" className="inline-flex items-center gap-2 mb-4 group">
           <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-brand-dark flex items-center justify-center font-black text-2xl text-white shadow-md group-hover:scale-105 transition-transform">
             V
           </div>
         </Link>
-        <h2 className="text-3xl font-black text-slate-900 tracking-tight">
+        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 px-4 break-words tracking-tight">
           Participant Registration
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -84,8 +84,8 @@ export const RegisterPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-2xl px-4">
-        <div className="bg-white py-8 px-6 shadow-xl rounded-2xl sm:px-10 border border-slate-200">
+      <div className="mt-6 sm:mt-8 sm:mx-auto sm:w-full sm:max-w-2xl px-4">
+        <div className="bg-white py-6 px-4 sm:py-8 sm:px-6 shadow-xl rounded-2xl sm:px-10 border border-slate-200">
           {successInfo ? (
             <div className="text-center py-6">
               <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
@@ -110,7 +110,7 @@ export const RegisterPage: React.FC = () => {
               {successInfo.isAutoVerified ? (
                 <button
                   onClick={() => navigate('/farmer')}
-                  className="px-6 py-3 bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl shadow transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] px-6 py-3 active:scale-[0.98] bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl shadow transition-colors"
                 >
                   Proceed to Farmer Dashboard
                 </button>
@@ -121,7 +121,7 @@ export const RegisterPage: React.FC = () => {
                   </p>
                   <button
                     onClick={() => navigate('/login')}
-                    className="px-6 py-3 bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl shadow transition-colors"
+                    className="w-full sm:w-auto min-h-[48px] px-6 py-3 active:scale-[0.98] bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl shadow transition-colors"
                   >
                     Return to Sign In
                   </button>
@@ -133,7 +133,7 @@ export const RegisterPage: React.FC = () => {
               {error && (
                 <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-3">
                   <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0 mt-0.5" />
-                  <p className="text-xs">{error}</p>
+                  <p className="text-sm break-words">{error}</p>
                 </div>
               )}
 
@@ -142,7 +142,7 @@ export const RegisterPage: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Select Participant Category *
                 </label>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 gap-2">
                   {activeTypes
                     .filter(t => t.categoryKey !== 'super_admin')
                     .map((t) => (
@@ -150,16 +150,16 @@ export const RegisterPage: React.FC = () => {
                         key={t.typeId}
                         type="button"
                         onClick={() => setFormData({ ...formData, participantType: t.categoryKey, organizationType: t.typeName })}
-                        className={`p-3 rounded-xl border text-left transition-all ${
+                        className={`p-3 min-h-[56px] active:scale-[0.98] rounded-xl border text-left transition-all ${
                           formData.participantType === t.categoryKey
                             ? 'border-brand bg-brand-mint/30 ring-2 ring-brand'
                             : 'border-slate-200 hover:border-slate-300 bg-slate-50'
                         }`}
                       >
-                        <p className="font-bold text-xs text-slate-900 leading-tight">
+                        <p className="font-bold text-sm text-slate-900 leading-tight">
                           {t.typeName}
                         </p>
-                        <p className="text-[10px] text-slate-500 mt-1 line-clamp-1">
+                        <p className="text-xs text-slate-500 mt-1 line-clamp-2">
                           {t.description}
                         </p>
                       </button>
@@ -175,14 +175,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="text"
+                      type="text" autoComplete="name"
                       required
                       placeholder="e.g. Asim Abid"
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -192,14 +192,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="text"
+                      type="text" autoComplete="off"
                       required
                       placeholder="e.g. GreenValley Agrochemicals"
                       value={formData.organizationName}
                       onChange={(e) => setFormData({ ...formData, organizationName: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Building2 className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -209,14 +209,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="email"
+                      type="email" autoComplete="email" inputMode="email"
                       required
                       placeholder="asim@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -226,14 +226,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="tel"
+                      type="tel" autoComplete="tel" inputMode="tel"
                       required
                       placeholder="+92 300 1234567"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <Phone className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -243,14 +243,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="text"
+                      type="text" autoComplete="off" inputMode="numeric"
                       required
                       placeholder="38403-1234567-1"
                       value={formData.cnic}
                       onChange={(e) => setFormData({ ...formData, cnic: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm font-mono focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <CreditCard className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <CreditCard className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
 
@@ -260,14 +260,14 @@ export const RegisterPage: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
-                      type="text"
+                      type="text" autoComplete="off"
                       required
                       placeholder="e.g. Mianwali / Multan / Sargodha"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value, district: e.target.value })}
-                      className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                      className="w-full pl-9 pr-3 h-12 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                     />
-                    <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                    <MapPin className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   </div>
                 </div>
               </div>
@@ -283,7 +283,7 @@ export const RegisterPage: React.FC = () => {
                   placeholder="Plot number, Grain Market, Tehsil..."
                   value={formData.businessAddress}
                   onChange={(e) => setFormData({ ...formData, businessAddress: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand focus:border-brand"
+                  className="w-full px-3 py-3 bg-slate-50 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
                 />
               </div>
 
@@ -292,7 +292,7 @@ export const RegisterPage: React.FC = () => {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Business Registration / Fertilizer Dealer License (Optional)
                 </label>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <input
                     type="file"
                     id="doc-upload"
@@ -305,13 +305,13 @@ export const RegisterPage: React.FC = () => {
                   />
                   <label
                     htmlFor="doc-upload"
-                    className="px-4 py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-2"
+                    className="px-4 min-h-[44px] py-2 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer flex items-center gap-2"
                   >
                     <FileText className="w-4 h-4 text-slate-500" />
                     <span>{documentName ? 'Change Document' : 'Upload PDF / License Certificate'}</span>
                   </label>
                   {documentName && (
-                    <span className="text-xs font-mono text-emerald-700 font-semibold truncate max-w-xs">
+                    <span className="text-xs font-mono text-emerald-700 font-semibold truncate max-w-full min-w-0">
                       {documentName}
                     </span>
                   )}
@@ -321,7 +321,7 @@ export const RegisterPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3 bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] py-3 active:scale-[0.98] bg-brand hover:bg-brand-medium text-white font-bold text-sm rounded-xl transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {loading ? 'Submitting Registration...' : 'Complete Registration'}
                 <ArrowRight className="w-4 h-4" />

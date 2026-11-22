@@ -17,12 +17,18 @@ import {
   Store,
   ChevronRight,
   Building2,
-  Factory
+  Factory,
+  X
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  open?: boolean;
+  onClose?: () => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ open = false, onClose }) => {
   const { currentUser, users } = useAuth();
   const { transfers } = useData();
 
@@ -111,7 +117,34 @@ export const Sidebar: React.FC = () => {
   }
 
   return (
-    <aside className="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0 min-h-[calc(100vh-4rem)] border-r border-slate-800">
+    <>
+      {/* Mobile overlay */}
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className={`lg:hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-200 ${
+          open ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      />
+    <aside
+      className={`bg-slate-900 text-slate-300 flex flex-col border-r border-slate-800
+        fixed inset-y-0 left-0 z-50 w-[85%] max-w-xs h-[100dvh] transform transition-transform duration-200 ease-out
+        ${open ? 'translate-x-0' : '-translate-x-full'}
+        lg:static lg:translate-x-0 lg:w-64 lg:max-w-none lg:flex-shrink-0 lg:h-auto lg:min-h-[calc(100vh-4rem)] lg:z-auto`}
+    >
+      {/* Mobile drawer top bar */}
+      <div className="lg:hidden flex items-center justify-between px-4 h-14 border-b border-slate-800 bg-slate-950/60">
+        <span className="text-sm font-extrabold text-white tracking-tight">
+          VAN <span className="text-brand-mint/80 font-semibold text-xs">MENU</span>
+        </span>
+        <button
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="w-11 h-11 -mr-2 flex items-center justify-center rounded-xl text-slate-300 hover:bg-slate-800 active:bg-slate-700"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
       {/* Current Participant Profile Header */}
       <div className="p-4 border-b border-slate-800/80 bg-slate-950/40">
         <div className="flex items-center gap-3">
@@ -145,7 +178,7 @@ export const Sidebar: React.FC = () => {
             to={item.to}
             end={item.to === '/admin' || item.to === '/manufacturer' || item.to === '/dashboard' || item.to === '/farmer'}
             className={({ isActive }) =>
-              `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all group ${
+              `flex items-center justify-between px-3.5 py-3 lg:py-2.5 min-h-[44px] lg:min-h-0 rounded-xl text-sm lg:text-xs font-medium transition-all group active:scale-[0.99] ${
                 isActive
                   ? 'bg-brand text-white shadow-md font-semibold'
                   : item.highlight
@@ -195,5 +228,6 @@ export const Sidebar: React.FC = () => {
         </div>
       </div>
     </aside>
+    </>
   );
 };

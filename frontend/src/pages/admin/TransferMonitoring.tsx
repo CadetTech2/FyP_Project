@@ -36,7 +36,7 @@ export const TransferMonitoring: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight break-words">
             Supply Chain Transfer Monitoring
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -46,22 +46,24 @@ export const TransferMonitoring: React.FC = () => {
       </div>
 
       {/* Filter and Search */}
-      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 items-center justify-between">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+      <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div className="relative w-full sm:max-w-sm sm:flex-1">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3.5" />
           <input
-            type="text"
+            type="search"
+            inputMode="search"
+            autoComplete="off"
             placeholder="Search transfer ID, batch, sender, vehicle..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-brand focus:border-brand"
+            className="w-full h-11 pl-9 pr-4 bg-slate-50 border border-slate-200 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-brand focus:border-brand"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 w-full sm:w-auto"
+          className="px-3 h-11 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 w-full sm:w-auto"
         >
           <option value="ALL">All Transfer Statuses</option>
           <option value="DISPATCHED">In Transit / Dispatched</option>
@@ -72,7 +74,7 @@ export const TransferMonitoring: React.FC = () => {
 
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="hidden md:block table-scroll">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
               <tr>
@@ -133,6 +135,45 @@ export const TransferMonitoring: React.FC = () => {
               ))}
             </tbody>
           </table>
+        </div>
+
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredTransfers.map((t) => (
+            <div key={t.transferId} className="p-4 space-y-2 text-xs min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <span className="font-mono font-bold text-brand break-all">{t.transferId}</span>
+                <StatusBadge type="transfer" status={t.status} size="sm" />
+              </div>
+              <div className="font-semibold text-slate-800 break-words">
+                {t.productName} · {t.dispatchedQuantity.toLocaleString()} {t.unit}
+              </div>
+              <div className="text-slate-600 break-words">
+                {t.senderName} → {t.receiverName}
+              </div>
+              <details className="text-slate-600">
+                <summary className="cursor-pointer py-2 font-semibold text-slate-500">More details</summary>
+                <div className="space-y-1 pb-1 break-words">
+                  <div>Batch: <span className="font-mono">{t.batchId}</span></div>
+                  <div>Sender ID: <span className="font-mono">{t.senderId}</span></div>
+                  <div>Receiver ID: <span className="font-mono">{t.receiverId}</span></div>
+                  <div className="flex items-center gap-1">
+                    <Truck className="w-3 h-3 text-slate-400" />
+                    {t.shipmentVehicleNo ? `${t.shipmentVehicleNo}${t.driverName ? ' · ' + t.driverName : ''}` : 'Standard transit'}
+                  </div>
+                </div>
+              </details>
+              <Link
+                to={`/trace/${encodeURIComponent(t.batchId)}`}
+                className="touch-btn w-full px-3 bg-slate-100 active:bg-brand-mint text-slate-800 rounded-xl font-bold inline-flex items-center justify-center gap-1"
+              >
+                <span>Trace</span>
+                <ExternalLink className="w-3 h-3" />
+              </Link>
+            </div>
+          ))}
+          {filteredTransfers.length === 0 && (
+            <p className="p-6 text-center text-slate-500 text-xs">No transfers match your search.</p>
+          )}
         </div>
       </div>
     </div>

@@ -56,38 +56,38 @@ export const QCManagement: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-4 sm:space-y-6 min-w-0">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 min-w-0">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight break-words">
             Quality Control & Analytical Assurance
           </h1>
           <p className="text-xs text-slate-500 mt-1">
             Mandatory gatekeeper: Batches cannot be dispatched into the supply chain unless verified as QC PASSED
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl flex items-center gap-1.5 border border-emerald-200">
-            <ShieldCheck className="w-4 h-4 text-emerald-700" />
-            <span>ISO 9001:2015 Compliant Laboratory</span>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="px-3 py-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-xl flex items-center gap-1.5 border border-emerald-200 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+            <span className="break-words">ISO 9001:2015 Compliant Laboratory</span>
           </span>
         </div>
       </div>
 
       {notification && (
-        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2 animate-in fade-in">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+        <div className="p-3 sm:p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold flex items-start gap-2 break-words" role="status">
+          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
           <span>{notification}</span>
         </div>
       )}
 
       {/* Tabs */}
-      <div className="flex border-b border-slate-200 bg-white p-2 rounded-2xl shadow-sm gap-2">
+      <div className="flex overflow-x-auto bg-white p-2 rounded-2xl shadow-sm gap-2 border border-slate-100">
         {(['ALL', 'PENDING', 'PASSED', 'FAILED'] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+            className={`shrink-0 min-h-[44px] px-4 rounded-xl text-xs sm:text-sm font-bold transition-all active:scale-[0.98] ${
               tab === t
                 ? 'bg-brand text-white shadow-sm'
                 : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
@@ -100,7 +100,7 @@ export const QCManagement: React.FC = () => {
 
       {/* Table */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="table-scroll hidden md:block">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
               <tr>
@@ -140,35 +140,67 @@ export const QCManagement: React.FC = () => {
             </tbody>
           </table>
         </div>
+
+        {/* Mobile cards */}
+        <div className="md:hidden divide-y divide-slate-100">
+          {filteredBatches.map((b) => (
+            <div key={b.batchId} className="p-4 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-mono font-bold text-brand text-sm break-all">{b.batchId}</p>
+                  <p className="font-semibold text-slate-900 text-sm break-words">{b.productName}</p>
+                </div>
+                <StatusBadge type="qc" status={b.qcStatus} size="sm" />
+              </div>
+              <p className="text-xs text-slate-600">
+                Qty: <span className="font-bold text-slate-800">{b.initialQuantity.toLocaleString()} {b.unit}</span>
+              </p>
+              <details className="text-xs text-slate-600">
+                <summary className="cursor-pointer min-h-[32px] flex items-center font-semibold text-slate-500">Inspection summary</summary>
+                <p className="mt-1 break-words">{b.qcReportRemarks || 'No lab remarks entered.'}</p>
+              </details>
+              <button
+                onClick={() => handleOpenQCModal(b)}
+                className="touch-btn w-full bg-brand-mint text-brand-dark hover:bg-emerald-200 active:bg-emerald-200 text-sm"
+              >
+                <FlaskConical className="w-4 h-4" />
+                <span>{b.qcStatus === 'PENDING' ? 'Perform Test' : 'Update Assays'}</span>
+              </button>
+            </div>
+          ))}
+        </div>
+        {filteredBatches.length === 0 && (
+          <div className="p-8 text-center text-sm text-slate-500">No batches in this QC category.</div>
+        )}
       </div>
 
       {/* QC Test Modal */}
       {selectedBatch && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 border border-slate-200">
-            <div className="flex items-start justify-between border-b border-slate-100 pb-3 mb-4">
-              <div>
+        <div className="modal-backdrop" role="dialog" aria-modal="true">
+          <div className="modal-panel p-4 sm:p-6">
+            <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
+              <div className="min-w-0">
                 <h3 className="text-base font-bold text-slate-900">
                   Laboratory QC Certification
                 </h3>
-                <p className="text-xs text-slate-500 font-mono">
+                <p className="text-xs text-slate-500 font-mono break-all">
                   Batch: {selectedBatch.batchId} • {selectedBatch.productName}
                 </p>
               </div>
               <StatusBadge type="qc" status={selectedBatch.qcStatus} size="sm" />
             </div>
 
-            <form onSubmit={handleQCSubmit} className="space-y-4">
+            <form autoComplete="off" onSubmit={handleQCSubmit} className="space-y-4">
               {/* Decision Toggle */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   Quality Audit Decision *
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button
                     type="button"
                     onClick={() => setQcDecision('PASSED')}
-                    className={`py-3 rounded-xl border text-center transition-all ${
+                    className={`min-h-[64px] py-3 px-2 rounded-xl border text-center active:scale-[0.98] transition-all ${
                       qcDecision === 'PASSED'
                         ? 'bg-emerald-50 border-emerald-500 text-emerald-800 font-extrabold ring-2 ring-emerald-500'
                         : 'border-slate-200 bg-slate-50 text-slate-600'
@@ -181,7 +213,7 @@ export const QCManagement: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setQcDecision('FAILED')}
-                    className={`py-3 rounded-xl border text-center transition-all ${
+                    className={`min-h-[64px] py-3 px-2 rounded-xl border text-center active:scale-[0.98] transition-all ${
                       qcDecision === 'FAILED'
                         ? 'bg-rose-50 border-rose-500 text-rose-800 font-extrabold ring-2 ring-rose-500'
                         : 'border-slate-200 bg-slate-50 text-slate-600'
@@ -194,75 +226,78 @@ export const QCManagement: React.FC = () => {
               </div>
 
               {/* Lab Parameters */}
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Nutrient Content Assay (%)
                   </label>
                   <input
                     type="text"
+                    inputMode="decimal"
                     required
                     placeholder="e.g. 46.2%"
                     value={activeNutrient}
                     onChange={(e) => setActiveNutrient(e.target.value)}
-                    className="w-full p-2.5 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-brand"
+                    className="w-full min-h-[44px] px-3 py-2.5 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                     Moisture Content (%)
                   </label>
                   <input
                     type="text"
+                    inputMode="decimal"
                     required
                     placeholder="e.g. 0.28%"
                     value={moisture}
                     onChange={(e) => setMoisture(e.target.value)}
-                    className="w-full p-2.5 border border-slate-300 rounded-xl text-xs font-mono focus:ring-2 focus:ring-brand"
+                    className="w-full min-h-[44px] px-3 py-2.5 border border-slate-300 rounded-xl text-sm font-mono focus:ring-2 focus:ring-brand"
                   />
                 </div>
               </div>
 
               {/* Tested By */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Certifying QC Specialist / Chemist *
                 </label>
                 <input
                   type="text"
+                  autoComplete="name"
                   required
                   value={testedBy}
                   onChange={(e) => setTestedBy(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand"
+                  className="w-full min-h-[44px] px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand"
                 />
               </div>
 
               {/* Remarks */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                   Lab Assay Remarks & Certification Notes *
                 </label>
                 <textarea
                   required
-                  rows={2}
+                  rows={3}
                   placeholder="Granulometry, chemical analysis, spectrophotometry results..."
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand"
+                  className="w-full min-h-[44px] px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <div className="sticky bottom-0 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 py-3 bg-white border-t border-slate-100 flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedBatch(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="touch-btn w-full sm:w-auto text-sm text-slate-600 bg-slate-50 hover:bg-slate-100 active:bg-slate-200"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-brand hover:bg-brand-medium text-white font-bold text-xs rounded-xl shadow"
+                  className="touch-btn w-full sm:w-auto bg-brand hover:bg-brand-medium active:bg-brand-dark text-white font-bold text-sm shadow"
                 >
                   Confirm & Certify QC Result
                 </button>

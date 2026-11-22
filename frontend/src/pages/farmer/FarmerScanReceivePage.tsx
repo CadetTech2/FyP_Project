@@ -76,20 +76,20 @@ export const FarmerScanReceivePage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 max-w-3xl mx-auto min-w-0">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+        <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
           Farmer QR Verification & Purchase Registration
         </h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <p className="text-xs sm:text-sm text-slate-500 mt-1">
           Scan the QR label printed on your fertilizer bags to verify product authenticity, QC seal, and save to your farm log
         </p>
       </div>
 
       {/* Main Scan Trigger Box */}
       {!activeBatch ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 sm:p-12 text-center space-y-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-12 text-center space-y-5 sm:space-y-6">
           <div className="w-20 h-20 rounded-3xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto shadow-sm">
             <QrCode className="w-10 h-10" />
           </div>
@@ -98,13 +98,13 @@ export const FarmerScanReceivePage: React.FC = () => {
             <h2 className="text-xl font-black text-slate-900 mb-2">
               Scan Product QR Code
             </h2>
-            <p className="text-xs text-slate-500 leading-relaxed mb-6">
+            <p className="text-sm text-slate-500 leading-relaxed mb-5">
               Use your smartphone camera or device webcam to scan the official Vanguard QR label printed on your fertilizer packaging.
             </p>
 
             <button
               onClick={() => setScannerOpen(true)}
-              className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm uppercase tracking-wider rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+              className="w-full min-h-[56px] py-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold text-base sm:text-sm uppercase tracking-wider rounded-2xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
             >
               <QrCode className="w-5 h-5" />
               <span>Open Camera Scanner</span>
@@ -113,20 +113,23 @@ export const FarmerScanReceivePage: React.FC = () => {
 
           {/* Manual Entry Fallback */}
           <div className="pt-6 border-t border-slate-100 max-w-md mx-auto">
-            <p className="text-xs font-semibold text-slate-500 mb-2">
+            <p className="text-sm font-semibold text-slate-600 mb-2">
               Or Enter Batch ID Printed on the Bag:
             </p>
-            <form onSubmit={handleManualSearch} className="flex gap-2">
+            <form onSubmit={handleManualSearch} className="flex flex-col sm:flex-row gap-2">
               <input
                 type="text"
+                inputMode="text"
+                autoCapitalize="characters"
+                autoComplete="off"
                 placeholder="e.g. VAN-UREA-2026-001"
                 value={manualBatchId}
                 onChange={(e) => setManualBatchId(e.target.value)}
-                className="flex-1 p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono uppercase focus:ring-2 focus:ring-brand"
+                className="flex-1 min-w-0 h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base font-mono uppercase focus:ring-2 focus:ring-brand"
               />
               <button
                 type="submit"
-                className="px-5 py-3 bg-brand hover:bg-brand-medium text-white font-bold text-xs rounded-xl shadow"
+                className="min-h-[48px] px-5 py-3 bg-brand hover:bg-brand-medium active:bg-brand-dark text-white font-bold text-sm rounded-xl shadow"
               >
                 Verify
               </button>
@@ -139,7 +142,7 @@ export const FarmerScanReceivePage: React.FC = () => {
                 <button
                   key={b.batchId}
                   onClick={() => handleScanSuccess(b.batchId)}
-                  className="px-2.5 py-1 bg-slate-100 hover:bg-brand-mint text-slate-700 hover:text-brand-dark rounded-lg font-mono text-[11px]"
+                  className="min-h-[36px] break-all px-3 py-1 bg-slate-100 active:bg-brand-mint hover:bg-brand-mint text-slate-700 hover:text-brand-dark rounded-lg font-mono text-[11px]"
                 >
                   {b.batchId}
                 </button>
@@ -149,40 +152,40 @@ export const FarmerScanReceivePage: React.FC = () => {
         </div>
       ) : successRecorded ? (
         /* Purchase Confirmed Success View */
-        <div className="bg-white rounded-2xl shadow-sm border border-emerald-200 p-8 sm:p-12 text-center animate-in zoom-in-95">
+        <div className="bg-white rounded-2xl shadow-sm border border-emerald-200 p-5 sm:p-12 text-center">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-10 h-10" />
           </div>
-          <h2 className="text-2xl font-black text-slate-900 mb-1">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-1">
             Product Authenticated & Purchase Confirmed!
           </h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto mb-6">
+          <p className="text-sm text-slate-500 max-w-md mx-auto mb-6">
             Your purchase of <strong className="text-slate-800">{activeBatch.productName}</strong> has been saved to your farm field log and recorded on the national batch traceability ledger.
           </p>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-sm mx-auto mb-6 text-left text-xs space-y-2">
-            <div className="flex justify-between">
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 max-w-sm mx-auto mb-6 text-left text-sm space-y-2">
+            <div className="flex justify-between gap-3">
               <span className="text-slate-500">Batch ID:</span>
-              <span className="font-mono font-bold text-brand">{activeBatch.batchId}</span>
+              <span className="font-mono font-bold text-brand break-all text-right">{activeBatch.batchId}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-slate-500">Crop Registered:</span>
               <span className="font-bold text-slate-800">{cropType}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-slate-500">Quantity:</span>
               <span className="font-bold text-emerald-700">{purchaseQty} {activeBatch.unit}</span>
             </div>
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-3">
               <span className="text-slate-500">QC Status:</span>
               <span className="font-bold text-emerald-700">VERIFIED PASSED</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <Link
               to={`/trace/${encodeURIComponent(activeBatch.batchId)}`}
-              className="px-5 py-2.5 bg-brand hover:bg-brand-medium text-white font-bold text-xs rounded-xl shadow transition-colors flex items-center gap-1.5"
+              className="min-h-[48px] justify-center px-5 py-2.5 bg-brand hover:bg-brand-medium active:bg-brand-dark text-white font-bold text-sm rounded-xl shadow transition-colors flex items-center gap-1.5"
             >
               <Compass className="w-4 h-4" />
               <span>View Full Supply Chain Journey</span>
@@ -192,7 +195,7 @@ export const FarmerScanReceivePage: React.FC = () => {
                 setSelectedBatchId('');
                 setSuccessRecorded(false);
               }}
-              className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-xl transition-colors"
+              className="min-h-[48px] px-5 py-2.5 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-800 font-bold text-sm rounded-xl transition-colors"
             >
               Scan Another Bag
             </button>
@@ -200,32 +203,32 @@ export const FarmerScanReceivePage: React.FC = () => {
         </div>
       ) : (
         /* Scanned Product Verification & Purchase Form */
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden animate-in fade-in">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
           {/* Authentic Vanguard Seal Header */}
-          <div className="bg-gradient-to-r from-brand-dark to-slate-900 text-white p-6 flex items-start justify-between">
-            <div className="flex items-start gap-3">
+          <div className="bg-gradient-to-r from-brand-dark to-slate-900 text-white p-4 sm:p-6 flex flex-col sm:flex-row items-start justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 border border-emerald-400/30">
                 <ShieldCheck className="w-7 h-7" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider mb-1">
                   <CheckCircle2 className="w-3 h-3" />
                   Genuine Vanguard Product
                 </span>
-                <h2 className="text-xl font-black">{activeBatch.productName}</h2>
-                <p className="text-xs font-mono text-emerald-400">Batch ID: {activeBatch.batchId}</p>
+                <h2 className="text-lg sm:text-xl font-black break-words">{activeBatch.productName}</h2>
+                <p className="text-xs font-mono text-emerald-400 break-all">Batch ID: {activeBatch.batchId}</p>
               </div>
             </div>
             <button
               onClick={() => setSelectedBatchId('')}
-              className="text-slate-400 hover:text-white text-xs font-semibold"
+              className="min-h-[44px] px-3 -ml-3 sm:ml-0 rounded-xl text-slate-300 hover:text-white active:bg-white/10 text-sm font-semibold"
             >
               Scan Different Bag
             </button>
           </div>
 
           {/* Product Specifications */}
-          <div className="p-6 bg-slate-50/70 border-b border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+          <div className="p-4 sm:p-6 bg-slate-50/70 border-b border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs">
             <div>
               <span className="text-slate-400 uppercase font-bold text-[10px] block">Manufacturing Date</span>
               <span className="font-bold text-slate-800">{activeBatch.productionDate}</span>
@@ -240,17 +243,17 @@ export const FarmerScanReceivePage: React.FC = () => {
             </div>
             <div>
               <span className="text-slate-400 uppercase font-bold text-[10px] block">Production Facility</span>
-              <span className="font-bold text-slate-800 truncate block">Mianwali Complex</span>
+              <span className="font-bold text-slate-800 break-words block">Mianwali Complex</span>
             </div>
           </div>
 
           {/* Farm Purchase Confirmation Form */}
-          <form onSubmit={handleConfirmPurchase} className="p-6 sm:p-8 space-y-5">
+          <form onSubmit={handleConfirmPurchase} className="p-4 sm:p-8 space-y-4 sm:space-y-5">
             <div>
               <h3 className="text-sm font-bold text-slate-900 mb-1">
                 Confirm Product Purchase & Field Application
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Record this batch in your farm log to maintain traceability and quality records.
               </p>
             </div>
@@ -263,7 +266,7 @@ export const FarmerScanReceivePage: React.FC = () => {
               <select
                 value={dealerId}
                 onChange={(e) => setDealerId(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-brand"
+                className="w-full h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base font-semibold focus:ring-2 focus:ring-brand"
               >
                 {verifiedDealers.map((d) => (
                   <option key={d.participantId} value={d.participantId}>
@@ -274,18 +277,19 @@ export const FarmerScanReceivePage: React.FC = () => {
             </div>
 
             {/* Quantity and Crop */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
                   Bags Purchased *
                 </label>
                 <input
                   type="number"
+                  inputMode="numeric"
                   required
                   min={1}
                   value={purchaseQty}
                   onChange={(e) => setPurchaseQty(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold focus:ring-2 focus:ring-brand"
+                  className="w-full h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base font-bold focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -298,7 +302,7 @@ export const FarmerScanReceivePage: React.FC = () => {
                   value={cropType}
                   onChange={(e) => setCropType(e.target.value)}
                   placeholder="e.g. Wheat / Cotton / Citrus"
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand"
+                  className="w-full h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base focus:ring-2 focus:ring-brand"
                 />
               </div>
 
@@ -308,10 +312,11 @@ export const FarmerScanReceivePage: React.FC = () => {
                 </label>
                 <input
                   type="number"
+                  inputMode="decimal"
                   min={1}
                   value={fieldAcres}
                   onChange={(e) => setFieldAcres(Number(e.target.value))}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand"
+                  className="w-full h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base focus:ring-2 focus:ring-brand"
                 />
               </div>
             </div>
@@ -326,15 +331,15 @@ export const FarmerScanReceivePage: React.FC = () => {
                 value={applicationMethod}
                 onChange={(e) => setApplicationMethod(e.target.value)}
                 placeholder="e.g. Broadcast at 1st Irrigation / Basal Dressing"
-                className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-brand"
+                className="w-full h-12 px-3 bg-slate-50 border border-slate-300 rounded-xl text-base focus:ring-2 focus:ring-brand"
               />
             </div>
 
             {/* Buttons */}
-            <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="pt-4 border-t border-slate-100 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <Link
                 to={`/trace/${encodeURIComponent(activeBatch.batchId)}`}
-                className="text-xs font-bold text-brand hover:underline flex items-center gap-1"
+                className="min-h-[44px] justify-center text-sm font-bold text-brand hover:underline flex items-center gap-1"
               >
                 <Compass className="w-4 h-4" />
                 <span>Inspect Full Batch Traceability Timeline</span>
@@ -342,7 +347,7 @@ export const FarmerScanReceivePage: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full sm:w-auto px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto min-h-[52px] px-6 py-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-extrabold text-sm rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Confirm Purchase & Record Intake</span>

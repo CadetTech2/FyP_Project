@@ -57,20 +57,20 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden max-w-xl mx-auto">
+    <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl border border-slate-200 overflow-hidden w-full max-w-xl mx-auto min-w-0 print:shadow-none print:border-0 print:rounded-none">
       {/* Action Header (Hidden during print) */}
-      <div className="print:hidden bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-        <div>
+      <div className="print:hidden relative bg-slate-900 text-white px-4 sm:px-6 py-3 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="min-w-0">
           <h3 className="font-bold text-base flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
             Official Batch QR Label
           </h3>
           <p className="text-xs text-slate-300">Authorized Vanguard Manufacturing Tracking Tag</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleCopyLink}
-            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-medium rounded-lg text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 border border-slate-700"
+            className="touch-btn !px-3 flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-xs font-medium rounded-lg text-slate-200 hover:text-white transition-colors flex items-center gap-1.5 border border-slate-700"
             title="Copy Trace URL"
           >
             {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -78,7 +78,7 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
           </button>
           <button
             onClick={handleDownload}
-            className="px-3 py-1.5 bg-brand-medium hover:bg-brand text-xs font-medium rounded-lg text-white transition-colors flex items-center gap-1.5 shadow"
+            className="touch-btn !px-3 flex-1 sm:flex-none bg-brand-medium hover:bg-brand active:bg-brand-dark text-xs font-medium rounded-lg text-white transition-colors flex items-center gap-1.5 shadow"
             title="Download QR Image"
           >
             <Download className="w-3.5 h-3.5" />
@@ -86,7 +86,7 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
           </button>
           <button
             onClick={handlePrint}
-            className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-xs font-bold rounded-lg text-white transition-colors flex items-center gap-1.5 shadow"
+            className="touch-btn !px-3 flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-xs font-bold rounded-lg text-white transition-colors flex items-center gap-1.5 shadow"
           >
             <Printer className="w-3.5 h-3.5" />
             Print Label
@@ -94,7 +94,7 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
           {onClose && (
             <button
               onClick={onClose}
-              className="text-slate-400 hover:text-white px-2 py-1 text-sm font-semibold ml-2"
+              className="touch-btn !px-0 w-11 text-slate-300 hover:text-white hover:bg-slate-800 active:bg-slate-700 text-base absolute top-2 right-2 sm:static sm:ml-2"
             >
               ✕
             </button>
@@ -105,16 +105,16 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
       {/* Printable Industrial Label Area */}
       <div
         ref={labelRef}
-        className="p-6 bg-white text-slate-900 border-2 border-slate-800 rounded-none m-4 shadow-sm"
+        className="p-3 sm:p-6 bg-white text-slate-900 border-2 border-slate-800 rounded-none m-2 sm:m-4 shadow-sm min-w-0 print:m-0 print:p-6"
       >
         {/* Label Header */}
-        <div className="border-b-2 border-slate-800 pb-3 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 bg-brand-dark rounded-lg flex items-center justify-center text-white font-black text-lg tracking-wider">
+        <div className="border-b-2 border-slate-800 pb-3 flex flex-wrap items-center justify-between gap-2 print:flex-nowrap">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 shrink-0 bg-brand-dark rounded-lg flex items-center justify-center text-white font-black text-lg tracking-wider">
               VAN
             </div>
             <div>
-              <h2 className="font-extrabold text-base tracking-wide text-brand-dark uppercase">
+              <h2 className="font-extrabold text-sm sm:text-base tracking-wide text-brand-dark uppercase">
                 Vanguard Fertilizers
               </h2>
               <p className="text-[10px] text-slate-600 font-medium tracking-wider uppercase">
@@ -132,14 +132,14 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
         </div>
 
         {/* Product & Batch Section */}
-        <div className="grid grid-cols-12 gap-4 my-4 items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-12 print:grid-cols-12 gap-4 my-4 items-center">
           {/* Left: Product & Batch Details */}
-          <div className="col-span-7 space-y-2.5 text-left">
+          <div className="sm:col-span-7 print:col-span-7 space-y-2.5 text-left min-w-0">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Product Name
               </span>
-              <p className="font-extrabold text-base text-slate-900 leading-tight">
+              <p className="font-extrabold text-base text-slate-900 leading-tight break-words">
                 {batch.productName}
               </p>
               <p className="text-xs text-brand font-semibold">{batch.productCode}</p>
@@ -149,7 +149,7 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                 Official Batch Identification (Batch ID)
               </span>
-              <p className="font-mono font-black text-sm text-brand-dark tracking-wider">
+              <p className="font-mono font-black text-sm text-brand-dark tracking-wider break-all">
                 {batch.batchId}
               </p>
             </div>
@@ -190,15 +190,15 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
           </div>
 
           {/* Right: High-Res QR Code */}
-          <div className="col-span-5 flex flex-col items-center justify-center p-2 border-l border-slate-200">
+          <div className="sm:col-span-5 print:col-span-5 flex flex-col items-center justify-center p-2 sm:border-l print:border-l border-t sm:border-t-0 print:border-t-0 border-slate-200">
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
                 alt={`QR code for ${batch.batchId}`}
-                className="w-36 h-36 border border-slate-300 rounded-md p-1 shadow-sm"
+                className="w-full max-w-[12rem] sm:max-w-none sm:w-36 aspect-square h-auto sm:h-36 print:w-36 print:h-36 border border-slate-300 rounded-md p-1 shadow-sm"
               />
             ) : (
-              <div className="w-36 h-36 bg-slate-100 flex items-center justify-center text-xs text-slate-400">
+              <div className="w-full max-w-[12rem] sm:max-w-none sm:w-36 aspect-square h-auto sm:h-36 bg-slate-100 flex items-center justify-center text-xs text-slate-400">
                 Generating QR...
               </div>
             )}
@@ -210,7 +210,7 @@ export const QRLabelPrint: React.FC<QRLabelPrintProps> = ({ batch, onClose }) =>
         </div>
 
         {/* Footer Warning & Trace instruction */}
-        <div className="border-t-2 border-slate-800 pt-2 flex items-center justify-between text-[9px] text-slate-600">
+        <div className="border-t-2 border-slate-800 pt-2 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[9px] text-slate-600">
           <div>
             <p className="font-semibold text-slate-700">Tamper-Evident Anti-Counterfeiting Security Tag</p>
             <p>Verify genuine Vanguard product before field application.</p>

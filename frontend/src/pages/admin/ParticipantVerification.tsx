@@ -45,7 +45,7 @@ export const ParticipantVerification: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight break-words">
             Participant Verification Desk
           </h1>
           <p className="text-xs text-slate-500 mt-1">
@@ -62,7 +62,7 @@ export const ParticipantVerification: React.FC = () => {
 
       {/* Main Content */}
       {pendingParticipants.length === 0 ? (
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center max-w-lg mx-auto">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-12 text-center max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-8 h-8" />
           </div>
@@ -74,31 +74,31 @@ export const ParticipantVerification: React.FC = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
           {pendingParticipants.map((participant) => (
             <div
               key={participant.participantId}
-              className="bg-white rounded-2xl shadow-sm border border-amber-200 hover:border-amber-300 transition-all p-6 space-y-4"
+              className="bg-white rounded-2xl shadow-sm border border-amber-200 hover:border-amber-300 transition-all p-4 sm:p-6 space-y-4 min-w-0"
             >
               {/* Card Header */}
-              <div className="flex items-start justify-between border-b border-slate-100 pb-4">
-                <div>
+              <div className="flex items-start justify-between gap-2 border-b border-slate-100 pb-4">
+                <div className="min-w-0">
                   <span className="text-[10px] font-bold font-mono text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                     {participant.participantId}
                   </span>
-                  <h3 className="text-base font-bold text-slate-900 mt-1">
+                  <h3 className="text-base font-bold text-slate-900 mt-1 break-words">
                     {participant.fullName}
                   </h3>
-                  <p className="text-xs text-slate-500">{participant.organizationName}</p>
+                  <p className="text-xs text-slate-500 break-words">{participant.organizationName}</p>
                 </div>
-                <span className="px-2.5 py-1 bg-brand-mint text-brand-dark rounded-lg text-xs font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-1 bg-brand-mint text-brand-dark rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider shrink-0">
                   {participant.participantType.replace('_', ' ')}
                 </span>
               </div>
 
               {/* Details Grid */}
-              <div className="grid grid-cols-2 gap-3 text-xs text-slate-600">
-                <div className="flex items-center gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                <div className="flex items-center gap-2 min-w-0">
                   <Mail className="w-4 h-4 text-slate-400 flex-shrink-0" />
                   <span className="truncate">{participant.email}</span>
                 </div>
@@ -121,7 +121,7 @@ export const ParticipantVerification: React.FC = () => {
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px] block">
                   Business Location
                 </span>
-                <p className="text-slate-700 mt-0.5">{participant.businessAddress}</p>
+                <p className="text-slate-700 mt-0.5 break-words">{participant.businessAddress}</p>
               </div>
 
               {/* Uploaded Documents */}
@@ -138,17 +138,17 @@ export const ParticipantVerification: React.FC = () => {
               )}
 
               {/* Verification Actions */}
-              <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+              <div className="pt-3 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3 border-t border-slate-100">
                 <button
                   onClick={() => setRejectingUser(participant)}
-                  className="px-4 py-2 border border-slate-300 hover:bg-rose-50 hover:border-rose-300 text-slate-700 hover:text-rose-700 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 min-h-[44px] justify-center border border-slate-300 active:bg-rose-100 hover:bg-rose-50 hover:border-rose-300 text-slate-700 hover:text-rose-700 font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5"
                 >
                   <XCircle className="w-4 h-4" />
                   <span>Reject</span>
                 </button>
                 <button
                   onClick={() => handleApprove(participant.participantId)}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl transition-all shadow hover:shadow-md flex items-center gap-1.5"
+                  className="px-5 py-2 min-h-[44px] justify-center bg-emerald-600 active:bg-emerald-700 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl transition-all shadow hover:shadow-md flex items-center gap-1.5"
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>Approve & Verify</span>
@@ -161,8 +161,8 @@ export const ParticipantVerification: React.FC = () => {
 
       {/* Reject Modal */}
       {rejectingUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+        <div className="modal-backdrop">
+          <div className="modal-panel max-w-md w-full p-5 sm:p-6">
             <h3 className="text-base font-bold text-slate-900 mb-2">
               Reject Registration: {rejectingUser.fullName}
             </h3>
@@ -172,23 +172,23 @@ export const ParticipantVerification: React.FC = () => {
             <form onSubmit={handleRejectSubmit} className="space-y-4">
               <textarea
                 required
-                rows={3}
+                rows={4}
                 placeholder="e.g. Incomplete business address or invalid national tax / dealer license number."
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
-                className="w-full p-3 border border-slate-300 rounded-xl text-xs focus:ring-2 focus:ring-rose-500"
+                className="w-full p-3 border border-slate-300 rounded-xl text-base sm:text-sm focus:ring-2 focus:ring-rose-500"
               />
-              <div className="flex justify-end gap-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setRejectingUser(null)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="touch-btn px-4 text-xs font-semibold text-slate-600 hover:bg-slate-100 active:bg-slate-200 rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs rounded-xl"
+                  className="touch-btn px-4 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white font-bold text-xs rounded-xl"
                 >
                   Confirm Rejection
                 </button>
